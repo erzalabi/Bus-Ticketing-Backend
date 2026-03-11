@@ -8,9 +8,11 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
+use Spatie\Permission\Traits\HasRoles; // TAMBAHKAN INI
+
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, HasRoles; // TAMBAHKAN HasRoles
 
     protected $fillable = [
         'name',
@@ -20,6 +22,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'role',
         'avatar',
         'is_active',
+        'google_id',
     ];
 
     protected $hidden = [

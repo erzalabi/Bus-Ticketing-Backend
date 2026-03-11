@@ -10,21 +10,12 @@ use App\Http\Controllers\Api\ScheduleController;
 use App\Http\Controllers\Api\TicketController;
 use App\Http\Controllers\Api\PaymentController;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. Enjoy building your API!
-|
-*/
-
 // 🔓 Public Routes
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/refresh-token', [AuthController::class, 'refreshToken']);
+
+Route::post('/auth/google', [AuthController::class, 'googleLogin']);
 
 // 🔐 Protected Routes - Semua route di bawah ini memerlukan authentication
 Route::middleware(['auth:sanctum'])->group(function () {

@@ -9,11 +9,12 @@
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
+        {{-- Email --}}
         <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
+            <label for="email" class="form-label fw-semibold">Email</label>
             <div class="input-group">
-                <span class="input-group-text">
-                    <i class="fas fa-envelope"></i>
+                <span class="input-group-text bg-light">
+                    <i class="fas fa-envelope text-secondary"></i>
                 </span>
                 <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email"
                     value="{{ old('email') }}" placeholder="nama@email.com" required autofocus>
@@ -23,11 +24,12 @@
             @enderror
         </div>
 
+        {{-- Password --}}
         <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
+            <label for="password" class="form-label fw-semibold">Password</label>
             <div class="input-group">
-                <span class="input-group-text">
-                    <i class="fas fa-lock"></i>
+                <span class="input-group-text bg-light">
+                    <i class="fas fa-lock text-secondary"></i>
                 </span>
                 <input type="password" class="form-control @error('password') is-invalid @enderror" id="password"
                     name="password" placeholder="Masukkan password" required>
@@ -40,23 +42,30 @@
             @enderror
         </div>
 
-        <div class="mb-3 form-check">
-            <input type="checkbox" class="form-check-input" id="remember" name="remember">
-            <label class="form-check-label" for="remember">Ingat saya</label>
+        {{-- Remember & Forgot Password --}}
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                <label class="form-check-label" for="remember">Ingat saya</label>
+            </div>
+            <a href="{{ route('password.request') }}" class="text-decoration-none small">Lupa password?</a>
         </div>
 
-        <div class="d-grid gap-2">
-            <button type="submit" class="btn btn-auth btn-lg">
+        {{-- Submit --}}
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">
                 <i class="fas fa-sign-in-alt me-2"></i>Login
             </button>
         </div>
-
-        <div class="text-center mt-4">
-            <a href="{{ route('register') }}" class="auth-link">
-                Belum punya akun? Daftar sekarang
-            </a>
-        </div>
     </form>
+
+    {{-- Register Link --}}
+    <div class="text-center mt-4">
+        <p class="text-muted mb-0">
+            Belum punya akun?
+            <a href="{{ route('register') }}" class="text-decoration-none fw-semibold">Daftar sekarang</a>
+        </p>
+    </div>
 @endsection
 
 @section('auth-footer')
